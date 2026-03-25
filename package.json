@@ -8,16 +8,16 @@
     "supportTiptapAndStreamdown": true
   },
   "scripts": {
-    "dev": "./scripts/dev.sh",
-    "dev:server": "NODE_ENV=development nest start --watch",
-    "dev:client": "NODE_ENV=development rspack serve --config rspack.config.js --env mode=development",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "set NODE_ENV=development& nest start --watch",
+    "dev:client": "set NODE_ENV=development& rspack serve --config rspack.config.js --env mode=development",
     "gen:db-schema": "fullstack-cli gen-db-schema",
     "gen:openapi": "echo 'UNSUPPORTED, SKIP'",
-    "build": "./scripts/build.sh",
+    "build": "npm run build:prod",
     "build:prod": "npm run build:server && npm run build:client",
-    "build:server": "NODE_ENV=production nest build",
-    "build:client": "NODE_ENV=production rspack build --config rspack.config.js --env mode=production",
-    "start": "NODE_ENV=production node main.js",
+    "build:server": "set NODE_ENV=production& nest build",
+    "build:client": "set NODE_ENV=production& rspack build --config rspack.config.js --env mode=production",
+    "start": "set NODE_ENV=production& node dist/server/main.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "jest --config test/e2e/jest.config.js",
@@ -27,8 +27,7 @@
     "type:check:client": "tsc --noEmit --project tsconfig.app.json",
     "type:check:server": "tsc --noEmit --project tsconfig.node.json",
     "lint": "node ./scripts/lint.js",
-    "format": "prettier --write \"{server,client,test}/**/*.{js,ts,tsx,json,md}\"",
-    "postinstall": "fullstack-cli action-plugin init"
+    "format": "prettier --write \"{server,client,test}/**/*.{js,ts,tsx,json,md}\""
   },
   "dependencies": {
     "@lark-apaas/fullstack-nestjs-core": "^1.1.22",

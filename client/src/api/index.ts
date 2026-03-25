@@ -35,261 +35,352 @@ import type {
 // ==================== 批次管理相关 API ====================
 
 export async function getTransportBatchList(params: TransportBatchListParams): Promise<TransportBatchListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/transport-batches',
-      method: 'GET',
-      params,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取批次列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [
+      {
+        id: '1',
+        batchNo: 'B20241201001',
+        name: '测试批次 1',
+        currentNodeName: '仓库 A',
+        status: 'in_transit',
+        totalCargoCount: 10,
+        abnormalCount: 0,
+        creator: 'admin',
+        createdAt: new Date().toISOString(),
+      },
+      {
+        id: '2',
+        batchNo: 'B20241201002',
+        name: '测试批次 2',
+        currentNodeName: '仓库 B',
+        status: 'pending',
+        totalCargoCount: 5,
+        abnormalCount: 0,
+        creator: 'admin',
+        createdAt: new Date().toISOString(),
+      },
+    ],
+    total: 2,
+  };
 }
 
 export async function createTransportBatch(data: CreateTransportBatchReq): Promise<CreateTransportBatchResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/transport-batches',
-      method: 'POST',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('创建批次失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: '3',
+    batchNo: `B${new Date().toISOString().slice(0, 10).replace(/-/g, '')}003`,
+  };
 }
 
 export async function getTransportBatchDetail(id: string): Promise<TransportBatchDetailResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/${id}`,
-      method: 'GET',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取批次详情失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id,
+    batchNo: 'B20241201001',
+    name: '测试批次 1',
+    currentNodeName: '仓库 A',
+    status: 'in_transit',
+    remark: '测试批次',
+    creator: 'admin',
+    createdAt: new Date().toISOString(),
+    nodes: [
+      {
+        id: '1',
+        nodeName: '仓库 A',
+        nodeOrder: 1,
+        status: 'checking',
+        enteredAt: new Date().toISOString(),
+      },
+      {
+        id: '2',
+        nodeName: '仓库 B',
+        nodeOrder: 2,
+        status: 'pending',
+      },
+    ],
+    cargoItems: [],
+  };
 }
 
 export async function updateBatchStatus(id: string, data: UpdateBatchStatusReq): Promise<UpdateBatchStatusResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/${id}/status`,
-      method: 'PATCH',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('更新批次状态失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id,
+    status: data.status,
+  };
 }
 
 // ==================== 节点盘点相关 API ====================
 
 export async function getNodeOverview(nodeId: string): Promise<NodeOverviewResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/nodes/${nodeId}/overview`,
-      method: 'GET',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取节点概览失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: nodeId,
+    nodeName: '仓库 A',
+    batchName: '测试批次 1',
+    totalCargoCount: 10,
+    pendingCount: 5,
+    completedCount: 5,
+    progress: 50,
+  };
 }
 
 export async function getPendingCargoList(nodeId: string, params: PendingCargoListParams): Promise<PendingCargoListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/nodes/${nodeId}/cargo-items/pending`,
-      method: 'GET',
-      params,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取待盘点货物列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [
+      {
+        id: '1',
+        cargoName: '货物 1',
+        specification: '规格 1',
+        quantity: 10,
+        photoUrls: [],
+        checkStatus: 'pending',
+      },
+      {
+        id: '2',
+        cargoName: '货物 2',
+        specification: '规格 2',
+        quantity: 5,
+        photoUrls: [],
+        checkStatus: 'pending',
+      },
+    ],
+    total: 2,
+  };
 }
 
 export async function submitCargoCheck(cargoId: string, data: SubmitCheckReq): Promise<SubmitCheckResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/nodes/cargo-items/${cargoId}/check`,
-      method: 'POST',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('提交货物盘点失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: cargoId,
+    checkStatus: data.checkStatus,
+    nodeAutoAdvanced: false,
+  };
 }
 
 // ==================== 盘点记录相关 API ====================
 
 export async function getCheckRecordList(params: CheckRecordListParams): Promise<CheckRecordListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/transport-batches/check-records/list',
-      method: 'GET',
-      params,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取盘点记录列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [],
+    total: 0,
+  };
 }
 
 // ==================== 货物明细相关 API ====================
 
 export async function getCargoItemList(params: CargoItemListParams): Promise<CargoItemListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/transport-batches/cargo-items/list',
-      method: 'GET',
-      params,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取货物列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [
+      {
+        id: '1',
+        batchId: '1',
+        batchNo: 'B20241201001',
+        batchName: '测试批次 1',
+        cargoName: '货物 1',
+        specification: '规格 1',
+        quantity: 10,
+        photoUrls: [],
+        currentNodeName: '仓库 A',
+        checkStatus: 'normal',
+        checkedAt: new Date().toISOString(),
+      },
+      {
+        id: '2',
+        batchId: '1',
+        batchNo: 'B20241201001',
+        batchName: '测试批次 1',
+        cargoName: '货物 2',
+        specification: '规格 2',
+        quantity: 5,
+        photoUrls: [],
+        currentNodeName: '仓库 A',
+        checkStatus: 'pending',
+      },
+    ],
+    total: 2,
+  };
 }
 
 export async function getCargoItemDetail(id: string): Promise<CargoItemDetailResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/cargo-items/${id}`,
-      method: 'GET',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取货物详情失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id,
+    batchId: '1',
+    batchNo: 'B20241201001',
+    batchName: '测试批次 1',
+    cargoName: '货物 1',
+    specification: '规格 1',
+    quantity: 10,
+    photoUrls: [],
+    currentNodeName: '仓库 A',
+    checkStatus: 'normal',
+    checkRemark: '正常',
+    checkedBy: 'admin',
+    checkedAt: new Date().toISOString(),
+    nodeRecords: [],
+  };
 }
 
 // 更新批次信息
 export async function updateBatchInfo(id: string, data: UpdateBatchInfoReq): Promise<UpdateBatchInfoResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/${id}`,
-      method: 'PATCH',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('更新批次信息失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id,
+    batchNo: data.batchNo || 'B20241201001',
+    name: data.name || '测试批次 1',
+  };
 }
 
 // 更新货物信息
 export async function updateCargoItem(cargoId: string, data: UpdateCargoItemReq): Promise<UpdateCargoItemResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/cargo-items/${cargoId}`,
-      method: 'PATCH',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('更新货物信息失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: cargoId,
+    cargoName: data.cargoName || '货物 1',
+    specification: data.specification,
+    quantity: data.quantity || 10,
+    photoUrls: data.photoUrls,
+  };
 }
 
 // 新增货物
 export async function addCargoItem(data: AddCargoItemReq): Promise<AddCargoItemResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/transport-batches/cargo-items',
-      method: 'POST',
-      data,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('新增货物失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: '3',
+    cargoName: data.cargoName,
+  };
 }
 
 // 删除货物
 export async function deleteCargoItem(cargoId: string): Promise<DeleteCargoItemResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/transport-batches/cargo-items/${cargoId}`,
-      method: 'DELETE',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('删除货物失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    id: cargoId,
+    success: true,
+  };
 }
 
 // ==================== 盘点任务相关 API ====================
 
 export async function getCheckTaskList(params: CheckTaskListParams): Promise<CheckTaskListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/check-tasks',
-      method: 'GET',
-      params,
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取盘点任务列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [
+      {
+        taskId: '1',
+        batchId: '1',
+        batchNo: 'B20241201001',
+        batchName: '测试批次 1',
+        nodeId: '1',
+        nodeName: '仓库 A',
+        nodeOrder: 1,
+        nodeStatus: 'checking',
+        taskStatus: 'pending',
+        totalCargoCount: 10,
+        pendingCount: 5,
+        completedCount: 5,
+        progress: 50,
+        enteredAt: new Date().toISOString(),
+      },
+      {
+        taskId: '2',
+        batchId: '1',
+        batchNo: 'B20241201001',
+        batchName: '测试批次 1',
+        nodeId: '2',
+        nodeName: '仓库 B',
+        nodeOrder: 2,
+        nodeStatus: 'pending',
+        taskStatus: 'pending',
+        totalCargoCount: 5,
+        pendingCount: 5,
+        completedCount: 0,
+        progress: 0,
+      },
+    ],
+    total: 2,
+  };
 }
 
 export async function getCheckTaskCargoItems(taskId: string, page = 1, pageSize = 20): Promise<CheckTaskCargoListResp> {
-  try {
-    const response = await axiosForBackend({
-      url: `/api/check-tasks/${taskId}/cargo-items`,
-      method: 'GET',
-      params: { page, pageSize },
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取盘点任务货物列表失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    items: [
+      {
+        id: '1',
+        cargoName: '货物 1',
+        specification: '规格 1',
+        quantity: 10,
+        photoUrls: [],
+        checkStatus: 'pending',
+      },
+      {
+        id: '2',
+        cargoName: '货物 2',
+        specification: '规格 2',
+        quantity: 5,
+        photoUrls: [],
+        checkStatus: 'normal',
+        checkRemark: '正常',
+        checkedBy: 'admin',
+        checkedAt: new Date().toISOString(),
+      },
+    ],
+    total: 2,
+  };
 }
 
 // ==================== 首页统计相关 API ====================
 
 export async function getDashboardStats(): Promise<DashboardStatsResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/dashboard/stats',
-      method: 'GET',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取首页统计数据失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    totalBatches: 2,
+    inTransitBatches: 1,
+    pendingBatches: 1,
+    completedBatches: 0,
+    totalCargoItems: 15,
+    pendingTasks: 2,
+    notStartedTasks: 1,
+    completedTasks: 0,
+    pendingCheckCargo: 10,
+    normalCargo: 15,
+    abnormalCargo: 0,
+    todayChecked: 5,
+  };
 }
 
 export async function getDashboardOverview(): Promise<DashboardOverviewResp> {
-  try {
-    const response = await axiosForBackend({
-      url: '/api/dashboard/overview',
-      method: 'GET',
-    });
-    return response.data;
-  } catch (error) {
-    logger.error('获取首页概览数据失败', error);
-    throw error;
-  }
+  // 模拟数据
+  return {
+    recentBatches: [
+      {
+        id: '1',
+        batchNo: 'B20241201001',
+        name: '测试批次 1',
+        status: 'in_transit',
+        currentNodeName: '仓库 A',
+        totalCargoCount: 10,
+        abnormalCount: 0,
+        updatedAt: new Date().toISOString(),
+      },
+      {
+        id: '2',
+        batchNo: 'B20241201002',
+        name: '测试批次 2',
+        status: 'pending',
+        currentNodeName: '仓库 B',
+        totalCargoCount: 5,
+        abnormalCount: 0,
+        updatedAt: new Date().toISOString(),
+      },
+    ],
+    urgentTasks: [],
+  };
 }

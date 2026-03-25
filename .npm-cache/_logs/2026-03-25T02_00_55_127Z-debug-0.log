@@ -1,0 +1,36 @@
+0 verbose cli D:\soft\nodejs\node.exe D:\soft\nodejs\node_modules\npm\bin\npm-cli.js
+0 verbose cli D:\soft\nodejs\node.exe D:\soft\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+2 info using node@v24.13.0
+3 silly config load:file:D:\soft\nodejs\node_modules\npm\npmrc
+3 silly config load:file:D:\soft\nodejs\node_modules\npm\npmrc
+4 silly config load:file:D:\desktop\project\AIgoods\node_modules\@lark-apaas\fullstack-rspack-preset\.npmrc
+4 silly config load:file:D:\desktop\project\AIgoods\node_modules\@lark-apaas\nestjs-datapaas\.npmrc
+5 silly config load:file:C:\Users\孙淑怡\.npmrc
+5 silly config load:file:C:\Users\孙淑怡\.npmrc
+6 silly config load:file:C:\Users\孙淑怡\AppData\Roaming\npm\etc\npmrc
+6 silly config load:file:C:\Users\孙淑怡\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm run apply-patch
+7 verbose title npm run apply-patch
+8 verbose argv "run" "apply-patch"
+8 verbose argv "run" "apply-patch"
+9 verbose logfile logs-max:10 dir:D:\desktop\project\AIgoods\.npm-cache\_logs\2026-03-25T02_00_55_127Z-
+9 verbose logfile logs-max:10 dir:D:\desktop\project\AIgoods\.npm-cache\_logs\2026-03-25T02_00_55_127Z-
+10 verbose logfile D:\desktop\project\AIgoods\.npm-cache\_logs\2026-03-25T02_00_55_127Z-debug-0.log
+10 verbose logfile D:\desktop\project\AIgoods\.npm-cache\_logs\2026-03-25T02_00_55_127Z-debug-0.log
+11 silly logfile done cleaning log files
+11 silly logfile done cleaning log files
+12 verbose cwd D:\desktop\project\AIgoods\node_modules\@lark-apaas\fullstack-rspack-preset
+13 verbose os Windows_NT 10.0.26200
+14 verbose node v24.13.0
+15 verbose npm  v11.6.2
+16 verbose exit 0
+17 info ok
+12 verbose cwd D:\desktop\project\AIgoods\node_modules\@lark-apaas\nestjs-datapaas
+13 verbose os Windows_NT 10.0.26200
+14 verbose node v24.13.0
+15 verbose npm  v11.6.2
+16 verbose exit 0
+17 info ok
